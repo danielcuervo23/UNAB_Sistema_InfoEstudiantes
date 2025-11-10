@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UNAB • Portal Estudiantil</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">U</div>
+      <div class="brand-text">
+        <strong>UNAB</strong><span>Portal Estudiantil</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#" data-view="inicio" class="active">Inicio</a>
+      <a href="#" data-view="perfil">Perfil</a>
+      <a href="#" data-view="horas">HL</a>
+      <a href="#" data-view="eventos">Eventos</a>
+      <a href="#" data-view="materias">Materias</a>
+      <a href="#" data-view="horario">Horario</a>
+      <a href="#" data-view="ayuda">Ayuda</a>
+    </nav>
+
+    <div class="actions">
+      <button id="themeBtn" class="ghost" title="Claro/Oscuro">🌓</button>
+      <button id="loginBtn" class="primary small">Iniciar sesión</button>
+      <div id="userMenu" class="user-menu hidden">
+        <span id="userName">Estudiante</span>
+        <button id="logoutBtn" class="ghost">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="visualBanner"></div>
+
+    <section id="inicio" class="view active">
+      <div class="hero card">
+        <h1>Bienvenido 👋</h1>
+        <p>Panel general con tus indicadores, avisos y accesos rápidos.</p>
+        <div class="quick">
+          <button class="chip primary" data-jump="eventos">📅 Ver eventos</button>
+          <button class="chip" data-jump="horas">⏱️ Revisar HL</button>
+          <button class="chip" data-jump="perfil">👤 Editar perfil</button>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card stat">
+          <h3>HL disponibles</h3>
+          <div class="big" id="hlDisponibles">0</div>
+          <small id="hlMeta">Meta: 27</small>
+        </div>
+        <div class="card stat">
+          <h3>Eventos registrados</h3>
+          <div class="big" id="evRegistrados">0</div>
+          <small><a href="#" data-view-link="eventos">Gestionar</a></small>
+        </div>
+        <div class="card stat">
+          <h3>Clases esta semana</h3>
+          <div class="big" id="clasesSemana">0</div>
+          <small><a href="#" data-view-link="horario">Ver horario</a></small>
+        </div>
+      </div>
+      <h2 style="margin-top: 24px;">Últimas Novedades</h2>
+      <div class="cards" id="listaNovedades">
+        <div class="card img-placeholder red-box-inicio-1">
+        </div>
+        <div class="card img-placeholder red-box-inicio-2">
+        </div>
+        <div class="card img-placeholder red-box-inicio-3">
+        </div>
+      </div>
+    </section>
+
+    <section id="perfil" class="view">
+      <div class="card">
+        <header class="card-title"><h2>Mi perfil</h2></header>
+        <div class="card-body grid-2">
+          <div>
+            <label>Nombre</label>
+            <input id="pNombre" placeholder="Tu nombre" />
+          </div>
+          <div>
+            <label>Programa</label>
+            <select id="pPrograma">
+              <option value="sistemas" selected>Ingeniería de Sistemas</option>
+            </select>
+          </div>
+          <div>
+            <label>Correo</label>
+            <input id="pCorreo" type="email" placeholder="tucorreo@unab.edu.co" />
+          </div>
+          <div>
+            <label>Meta de HL (créditos)</label>
+            <input id="pMetaHL" type="number" min="0" value="27" />
+          </div>
+          <div class="row">
+            <button id="btnGuardarPerfil" class="primary">Guardar cambios</button>
+          </div>
+        </div>
+      </div>
+      <div class="img-banner green-box-perfil" style="margin-top: 24px;">
+      </div>
+    </section>
+
+    <section id="horas" class="view">
+      <div class="card">
+        <header class="card-title"><h2>Horas Libres (HL)</h2></header>
+        <div class="card-body grid-3">
+          <div class="stat card soft">
+            <h3>Acumuladas</h3>
+            <div class="big" id="hlAcum">0</div>
+          </div>
+          <div class="stat card soft">
+            <h3>Restantes</h3>
+            <div class="big" id="hlRest">0</div>
+          </div>
+          <div class="stat card soft">
+            <h3>Meta</h3>
+            <div class="big" id="hlGoal">27</div>
+          </div>
+        </div>
+        <h3 style="margin-top: 24px;">Guía de Horas Libres (HL)</h3>
+        <div class="cards" id="guiaHL">
+          <div class="card img-placeholder purple-box-1">
+          </div>
+          <div class="card img-placeholder purple-box-2">
+          </div>
+          <div class="card img-placeholder purple-box-3">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="eventos" class="view">
+      <div class="card">
+        <header class="card-title row-between">
+          <h2>Eventos UNAB</h2>
+          <div class="filters">
+            <input id="qEventos" placeholder="Buscar evento…" />
+            <select id="filtroTipo">
+              <option value="todos">Todos</option>
+              <option>InGeniotic</option>
+              <option>UNAB Fest</option>
+              <option>Semana de Ingeniería</option>
+              <option>Ulibro</option>
+              <option>Vacaciones</option>
+            </select>
+          </div>
+        </header>
+        <div class="cards two-columns" id="listaEventos"></div>
+      </div>
+      <div class="card soft">
+        <header class="card-title"><h3>Mis eventos registrados</h3></header>
+        <div id="misEventos" class="cards two-columns"></div>
+      </div>
+      <h3 style="margin-top: 24px;">Eventos en otras facultades</h3>
+      <div class="cards" id="otrasNoticias">
+        <div class="card img-placeholder red-box-eventos-1">
+        </div>
+        <div class="card img-placeholder red-box-eventos-2">
+        </div>
+        <div class="card img-placeholder red-box-eventos-3">
+        </div>
+      </div>
+    </section>
+
+    <section id="materias" class="view">
+      <div class="card">
+        <header class="card-title"><h2>Materias / Catálogo</h2></header>
+        <div class="card-body">
+          <div class="grid-2">
+            <div>
+              <div class="row">
+                <label>Programa</label>
+                <select id="selPrograma">
+                  <option value="sistemas" selected>Ingeniería de Sistemas</option>
+                </select>
+              </div>
+              <div class="row">
+                <label>Semestre</label>
+                <select id="selSemestre">
+                  <option value="todos">Todos</option>
+                  <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                  <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                  <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                </select>
+              </div>
+              <div class="row">
+                <label>Buscar</label>
+                <input id="txtBuscarMateria" placeholder="Nombre de la materia…" />
+              </div>
+            </div>
+            <div>
+              <div class="row"><label>Mi plan</label></div>
+              <div id="miPlan" class="chips"></div>
+              <div class="row">
+                <button class="primary" id="btnEnviarAHorario">Agregar seleccionadas al horario</button>
+              </div>
+            </div>
+          </div>
+          <h3 style="margin-top:10px">Materias disponibles</h3>
+          <div id="listaMaterias" class="cards two-columns"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="horario" class="view">
+      <div class="card">
+        <header class="card-title"><h2>Horario semanal</h2></header>
+        <div class="card-body">
+          <div class="toolbar">
+            <button id="btnClearGrid">Limpiar</button>
+            <button id="btnPrintHorario">Imprimir / PDF</button>
+            <span class="muted">Doble clic en una celda para crear un bloque</span>
+            <div class="gap"></div>
+            <label>Desde <input id="gridStart" type="number" min="6" max="22" value="7"></label>
+            <label>Hasta <input id="gridEnd" type="number" min="7" max="23" value="21"></label>
+            <button id="btnRedrawGrid">Redibujar</button>
+          </div>
+          <div id="weeklyGrid" class="weekly-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ayuda" class="view">
+      <div class="card">
+        <header class="card-title"><h2>Guía rápida: estudio y tiempo</h2></header>
+        <div class="card-body">
+          <details open><summary>¿Cómo registro HL?</summary><p>Inscríbete a eventos elegibles y se añadirán a tu acumulado.</p></details>
+          <details><summary>Atajo de búsqueda</summary><p>Usa <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> para abrir la paleta.</p></details>
+        </div>
+      </div>
+      <div class="img-banner green-box-ayuda" style="margin-top: 18px;">
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlgLogin" class="modal">
+    <form method="dialog" class="card">
+      <header class="card-title"><h3>Iniciar sesión</h3></header>
+      <div class="row"><input id="loginUser" placeholder="Usuario"></div>
+      <div class="row"><input id="loginPass" type="password" placeholder="Contraseña"></div>
+      <div class="row-between">
+        <button value="cancel" class="ghost">Cancelar</button>
+        <button id="doLogin" class="primary">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
